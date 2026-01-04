@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Sell Item | DYP Swap</title>
+</head>
+<body>
+
+   <nav>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../assets/Untitled_logo_2_free-file.png" alt="DYP Swap Logo" class="nav-logo-img">
+        </a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="active-link">Marketplace</a>
+        <a href="add-item.html">Sell Item</a>
+        <a href="my-listings.html">My Ads</a>
+        <a href="sustainability.html">Impact</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="nav-logout">Logout</button>
+    </div>
+</nav>
+
+    <main class="container">
+        <header style="margin: 2rem 0; text-align: left;">
+            <h1 style="color: var(--primary); font-size: 2.2rem;">Create New Listing</h1>
+            <p style="color: var(--muted);">Fill in the details to reach buyers across the DYPCOE campus.</p>
+        </header>
+
+        <form id="addItemForm" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start;">
+            
+            <section>
+                <div class="card" style="padding: 1.5rem;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">Product Image</label>
+                    
+                    <div id="image-upload-zone" style="border: 2.5px dashed #cbd5e1; border-radius: 12px; height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--accent); cursor: pointer; transition: var(--transition); position: relative; overflow: hidden;">
+                        <input type="file" id="itemImage" accept="image/*" style="display: none;" required>
+                        
+                        <img id="preview-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                        
+                        <div id="upload-ui" style="text-align: center; color: var(--muted);">
+                            <span style="font-size: 3.5rem;">📸</span>
+                            <p style="margin-top: 1rem; font-weight: 600;">Tap to upload photo</p>
+                            <p style="font-size: 0.8rem; opacity: 0.7;">Clear photos help sell faster</p>
+                        </div>
+                        
+                        <button type="button" id="remove-img" style="display: none; position: absolute; top: 10px; right: 10px; background: rgba(255,0,0,0.8); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Remove</button>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #fffbeb; border-radius: 8px; border: 1px solid #fef3c7;">
+                        <p style="font-size: 0.85rem; color: #92400e;"><strong>Note:</strong> Since we use secure campus storage, your image is processed locally for speed.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" style="padding: 2.5rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-weight: 600; font-size: 0.9rem;">Item Title</label>
+                    <input type="text" id="title" placeholder="e.g. Drafter for Engineering Graphics" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <label style="font-weight: 600; font-size: 0.9rem;">Category</label>
+                        <select id="category" required>
+                            <option value="">Select...</option>
+                            <option value="Books">Books</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Uniforms">Uniforms</option>
+                            <option value="Instruments">Instruments</option>
+                            <option
+                            value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-weight: 600; font-size: 0.9rem;">Price (₹)</label>
+                        <input type="number" id="price" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <label style="font-weight: 600; font-size: 0.9rem;">Condition</label>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <label style="flex: 1; border: 1.5px solid #ddd; padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.2s;">
+                            <input type="radio" name="condition" value="New" style="display: none;" checked> New
+                        </label>
+                        <label style="flex: 1; border: 1.5px solid #ddd; padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.2s;">
+                            <input type="radio" name="condition" value="Used" style="display: none;"> Used
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label style="font-weight: 600; font-size: 0.9rem;">Description</label>
+                    <textarea id="description" rows="4" placeholder="Mention usage duration, any defects, or included parts..." style="resize: none;" required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; height: 55px; font-size: 1.1rem; margin-top: 1rem; box-shadow: 0 4px 15px rgba(0, 35, 102, 0.2);">
+                     Post My Listing
+                </button>
+            </section>
+        </form>
+    </main>
+
+    <script type="module" src="../js/addItem.js"></script>
+
+    <script>
+        const uploadZone = document.getElementById('image-upload-zone');
+        const fileInput = document.getElementById('itemImage');
+        const previewImg = document.getElementById('preview-img');
+        const uploadUI = document.getElementById('upload-ui');
+        const removeBtn = document.getElementById('remove-img');
+
+    
+        uploadZone.onclick = () => fileInput.click();
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewImg.src = event.target.result;
+                    previewImg.style.display = 'block';
+                    uploadUI.style.display = 'none';
+                    removeBtn.style.display = 'block';
+                    uploadZone.style.borderStyle = 'solid';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        removeBtn.onclick = (e) => {
+            e.stopPropagation();
+            fileInput.value = '';
+            previewImg.style.display = 'none';
+            uploadUI.style.display = 'block';
+            removeBtn.style.display = 'none';
+            uploadZone.style.borderStyle = 'dashed';
+        };
+
+     
+        document.querySelectorAll('input[name="condition"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                document.querySelectorAll('input[name="condition"]').forEach(r => r.parentElement.style.borderColor = '#ddd');
+                e.target.parentElement.style.borderColor = '#002366';
+                e.target.parentElement.style.background = '#eef2ff';
+            });
+        });
+    </script>
+</body>
+</html>

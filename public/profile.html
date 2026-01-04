@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>My Profile | DYP Swap</title>
+</head>
+<body>
+
+  <nav>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../assets/Untitled_logo_2_free-file.png" alt="DYP Swap Logo" class="nav-logo-img">
+        </a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="active-link">Marketplace</a>
+        <a href="add-item.html">Sell Item</a>
+        <a href="my-listings.html">My Ads</a>
+        <a href="sustainability.html">Impact</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="nav-logout">Logout</button>
+    </div>
+</nav>
+
+    <main class="container" style="max-width: 800px; margin-top: 4rem;">
+        <div class="card" style="text-align: center; padding: 3rem; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: var(--primary);"></div>
+            
+            <div style="width: 120px; height: 120px; background: var(--accent); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid white; box-shadow: var(--shadow);">
+                👤
+            </div>
+
+            <h1 id="user-name" style="color: var(--primary); margin-bottom: 0.5rem;">Loading Name...</h1>
+            <div style="display: flex; justify-content: center; gap: 10px; align-items: center; margin-bottom: 2rem;">
+                <span style="background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">✓ Verified Student</span>
+                <span id="user-prn" style="color: var(--muted); font-weight: 600;">PRN: --------</span>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 2rem;">
+
+            <div style="text-align: left; max-width: 500px; margin: 0 auto;">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-weight: 700; font-size: 0.85rem; color: var(--muted); text-transform: uppercase;">Campus Email</label>
+                    <p id="user-email" style="font-size: 1.1rem; padding: 10px 0; border-bottom: 1px solid #f0f0f0;">loading...</p>
+                </div>
+
+        
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-primary" style="flex: 2;" onclick="alert('Profile editing is currently restricted to Admin requests.')">Edit Details</button>
+                    <button id="dangerLogout" class="btn" style="flex: 1; background: #fff; border: 1.5px solid #ff4444; color: #ff4444;">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #eff6ff; border-radius: 12px; border: 1px solid #dbeafe; display: flex; gap: 15px; align-items: center;">
+            <span style="font-size: 1.5rem;">🛡️</span>
+            <p style="font-size: 0.85rem; color: #1e40af;">Your data is secured with Firebase AES-256 encryption. Only students with a valid <strong>@dypcoe.edu.in</strong> identity can view your listings.</p>
+        </div>
+    </main>
+
+    <script type="module" src="../js/profile.js"></script>
+</body>
+</html>

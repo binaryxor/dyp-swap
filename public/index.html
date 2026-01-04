@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Marketplace | DYP Swap</title>
+</head>
+<body style="background-color: var(--bg);">
+    <nav>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../assets/Untitled_logo_2_free-file.png" alt="DYP Swap Logo" class="nav-logo-img">
+        </a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="active-link">Marketplace</a>
+        <a href="add-item.html">Sell Item</a>
+        <a href="my-listings.html">My Ads</a>
+        <a href="sustainability.html">Impact</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="nav-logout">Logout</button>
+    </div>
+</nav>
+
+    <header style="background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 3rem 0;">
+        <div class="container" style="text-align: center;">
+            <h1 style="color: var(--primary); font-size: 2.5rem; letter-spacing: -1px; margin-bottom: 0.5rem;">Campus Marketplace</h1>
+            <p style="color: var(--muted); margin-bottom: 2rem;">Find affordable essentials from your DYPCOE peers.</p>
+            
+            <div style="position: relative; max-width: 600px; margin: 0 auto;">
+                <input type="text" id="searchBar" placeholder="Search books, lab coats, drafters..." 
+                       style="height: 55px; padding-left: 3.5rem; border-radius: 30px; border: 2px solid #eee; font-size: 1rem; margin-bottom: 0;">
+                <span style="position: absolute; left: 1.5rem; top: 16px; font-size: 1.2rem; opacity: 0.4;">🔍</span>
+            </div>
+
+            <div id="category-filters" style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button class="pill active" data-category="All">All Items</button>
+                <button class="pill" data-category="Books">Books</button>
+                <button class="pill" data-category="Electronics">Electronics</button>
+                <button class="pill" data-category="Uniforms">Uniforms</button>
+                <button class="pill" data-category="Instruments">Instruments</button>
+                <button class="pill" data-category="Others">Others</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="min-height: 60vh; padding-top: 2rem;">
+        <div id="itemsGrid" class="item-grid">
+            </div>
+        
+        <div id="noResults" style="display: none; text-align: center; padding: 5rem 0;">
+            <span style="font-size: 4rem;">🔍</span>
+            <h3 style="margin-top: 1rem; color: var(--muted);">No items found matching your search.</h3>
+        </div>
+    </main>
+
+    <style>
+      
+        .active-link { 
+            color: #ffcc00 !important; 
+            border-bottom: 2px solid #ffcc00; 
+        }
+
+        .pill {
+            padding: 10px 22px;
+            border-radius: 25px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .pill:hover { 
+            border-color: var(--secondary); 
+            color: var(--secondary);
+            background: var(--accent);
+        }
+        
+        .pill.active { 
+            background: var(--primary); 
+            color: white; 
+            border-color: var(--primary); 
+        }
+
+       
+        @media (max-width: 600px) {
+            header { padding: 2rem 1rem; }
+            .logo { font-size: 1.2rem; }
+            .nav-links { gap: 0.8rem; }
+            .nav-links a { font-size: 0.8rem; }
+        }
+    </style>
+
+    <script type="module" src="../js/marketplace.js"></script>
+</body>
+</html>

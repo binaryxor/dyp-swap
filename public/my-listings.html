@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>My Ads | DYP Swap</title>
+</head>
+<body>
+
+<nav>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="../assets/Untitled_logo_2_free-file.png" alt="DYP Swap Logo" class="nav-logo-img">
+        </a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="active-link">Marketplace</a>
+        <a href="add-item.html">Sell Item</a>
+        <a href="my-listings.html">My Ads</a>
+        <a href="sustainability.html">Impact</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="nav-logout">Logout</button>
+    </div>
+</nav>
+
+    <main class="container">
+        <div style="margin: 3rem 0; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem;">Seller Dashboard</h1>
+                <p style="color: var(--muted);">Manage your listings and track your campus sales.</p>
+            </div>
+            <div style="text-align: right;">
+                <p style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 5px;">Trust Score</p>
+                <span style="background: #eef2ff; color: var(--primary); padding: 8px 15px; border-radius: 20px; font-weight: 800;">⭐    / 5.0</span>
+            </div>
+        </div>
+
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 4rem;">
+            <div class="card" style="border-left: 5px solid var(--primary); padding: 1.5rem;">
+                <p style="color: var(--muted); font-size: 0.9rem; font-weight: 600;">Active Listings</p>
+                <h2 id="active-count" style="font-size: 2.5rem; margin-top: 0.5rem;">0</h2>
+            </div>
+            <div class="card" style="border-left: 5px solid #10b981; padding: 1.5rem;">
+                <p style="color: var(--muted); font-size: 0.9rem; font-weight: 600;">Items Reused (Sold)</p>
+                <h2 id="sold-count" style="font-size: 2.5rem; margin-top: 0.5rem; color: #10b981;">0</h2>
+            </div>
+        </section>
+
+        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Your Inventory</h3>
+        
+        <div id="myListingsGrid" class="item-grid">
+            </div>
+
+        <div id="emptyState" style="display: none; text-align: center; padding: 6rem 0; background: white; border-radius: 12px; border: 2px dashed #eee;">
+            <p style="font-size: 4rem; margin-bottom: 1rem;">📦</p>
+            <h2 style="color: var(--primary);">No listings found</h2>
+            <p style="color: var(--muted); margin-bottom: 2rem;">Ready to declutter your hostel room?</p>
+            <a href="add-item.html" class="btn btn-primary">Create Your First Ad</a>
+        </div>
+    </main>
+
+    <style>
+        .listing-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .listing-card:hover { box-shadow: var(--shadow); }
+        
+        .action-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 1.2rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .status-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .available { background: var(--primary); color: white; }
+        .sold { background: #10b981; color: white; }
+    </style>
+
+    <script type="module" src="../js/listings.js"></script>
+</body>
+</html>

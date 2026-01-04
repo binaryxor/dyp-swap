@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Login | DYP Swap</title>
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #f5f5dc 0%, #e2e2c8 100%);">
+
+    <div class="container" style="max-width: 900px;">
+        <div class="card" style="display: flex; padding: 0; overflow: hidden; border: none;">
+            
+            <div style="flex: 1; background: var(--primary); color: white; padding: 3rem; display: flex; flex-direction: column; justify-content: center; min-width: 300px;" class="hide-mobile">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Welcome Back!</h2>
+                <p style="opacity: 0.8; line-height: 1.6;">Join the DYPCOE exclusive marketplace. Use your student credentials to trade securely with your peers.</p>
+                <div style="margin-top: 2rem; padding: 1rem; border-left: 3px solid #ffcc00; background: rgba(255,255,255,0.1);">
+                    <small>Verify your PRN to ensure a safe environment for everyone.</small>
+                </div>
+            </div>
+
+            <div style="flex: 1.2; padding: 3rem; background: var(--white);">
+                <header style="margin-bottom: 2rem;">
+                    <h2 id="auth-title" style="color: var(--primary); font-size: 1.8rem;">Login</h2>
+                    <p id="auth-subtitle" style="color: var(--muted); font-size: 0.9rem;">Please enter your details to continue.</p>
+                </header>
+
+                <form id="authForm">
+                    <div id="signup-fields" style="display: none;">
+                        <label style="font-weight: 600; font-size: 0.85rem;">Full Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                        
+                        <label style="font-weight: 600; font-size: 0.85rem;">PRN Number</label>
+                        <input type="text" id="prn" placeholder="72XXXXXXXX">
+                    </div>
+
+                    <label style="font-weight: 600; font-size: 0.85rem;">Campus Email</label>
+                    <input type="email" id="email" placeholder="student@dypcoe.edu.in" required>
+
+                    <label style="font-weight: 600; font-size: 0.85rem;">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; height: 50px; font-size: 1rem;">
+                        Continue
+                    </button>
+                </form>
+
+                <footer style="margin-top: 2rem; text-align: center; font-size: 0.9rem;">
+                    <span id="toggle-text" style="color: var(--muted);">Don't have an account?</span>
+                    <a href="#" onclick="toggleAuth(event)" id="toggle-link" style="color: var(--secondary); font-weight: 700; text-decoration: none; margin-left: 5px;">Sign Up</a>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/auth.js"></script>
+    <script>
+        // Simple UI Toggle Logic
+        function toggleAuth(e) {
+            e.preventDefault();
+            const signupFields = document.getElementById('signup-fields');
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const toggleText = document.getElementById('toggle-text');
+            const toggleLink = document.getElementById('toggle-link');
+
+            if (signupFields.style.display === 'none') {
+                signupFields.style.display = 'block';
+                title.innerText = "Create Account";
+                subtitle.innerText = "Join the DYP Swap community today.";
+                toggleText.innerText = "Already have an account?";
+                toggleLink.innerText = "Login";
+            } else {
+                signupFields.style.display = 'none';
+                title.innerText = "Login";
+                subtitle.innerText = "Please enter your details to continue.";
+                toggleText.innerText = "Don't have an account?";
+                toggleLink.innerText = "Sign Up";
+            }
+        }
+    </script>
+</body>
+</html>
